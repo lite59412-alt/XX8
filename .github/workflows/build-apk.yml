@@ -21,24 +21,22 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      # 1. Download source code
       - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
-      # 2. Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      # 3. Setup Java
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
 
-      # 4. Verify Capacitor Configuration
       - name: Verify XX8 Configuration
         run: |
           test -f capacitor.config.json
@@ -50,102 +48,116 @@ jobs:
           console.log('XX8 configuration verified');
           "
 
-      # 5. Install dependencies
       - name: Install Dependencies
         run: npm install --no-audit --no-fund
 
-      # 6. Verify dependencies
       - name: Verify Dependencies
         run: npm ls --depth=0
 
-      # 7. Prepare app icon automatically
-      - name: Prepare XX8 App Icon
+      # Find icon even if folder capitalization/path differs
+      - name: Locate and Prepare XX8 Icon
         run: |
-          mkdir -p resources
-
-          if [ -f public/app-icon.png ]; then
-            cp public/app-icon.png resources/icon.png
-          elif [ -f resources/icon.png ]; then
-            echo "Using existing icon"
-          else
-            echo "::error::XX8 app icon is missing"
-            exit 1
-          fi
+          echo "Checking repository icon files..."
+          git ls-files | grep -Ei 'app-icon\.png|resources/icon\.png' || true
 
           python3 - <<'PY'
+          from pathlib import Path
           import struct
-          import os
+          import shutil
 
-          path = "resources/icon.png"
+          root = Path.cwd()
 
-          with open(path, "rb") as f:
+          preferred = [
+              root / "public" / "app-icon.png",
+              root / "resources" / "icon.png"
+          ]
+
+          source = next((p for p in preferred if p.is_file()), None)
+
+          if source is None:
+              ignored = {".git", "node_modules", "android", "dist"}
+              matches = [
+                  p for p in root.rglob("*")
+                  if p.is_file()
+                  and p.name.lower() == "app-icon.png"
+                  and not any(part in ignored for part in p.parts)
+              ]
+
+              if matches:
+                  source = matches[0]
+
+          if source is None:
+              print("Repository files:")
+              for p in root.iterdir():
+                  print(p.name)
+
+              raise SystemExit(
+                  "ERROR: app-icon.png not found in checked-out repository. "
+                  "Check that the icon was committed to the main branch."
+              )
+
+          print(f"Icon found: {source.relative_to(root)}")
+
+          with source.open("rb") as f:
               header = f.read(24)
 
           if len(header) != 24:
-              raise SystemExit("Invalid PNG file")
+              raise SystemExit("Invalid or incomplete PNG file")
 
           if header[:8] != b"\x89PNG\r\n\x1a\n":
-              raise SystemExit("Icon is not a valid PNG")
+              raise SystemExit("Icon file is not a valid PNG")
 
           width, height = struct.unpack(">II", header[16:24])
 
-          if width != 1024 or height != 1024:
+          if (width, height) != (1024, 1024):
               raise SystemExit(
-                  f"Icon must be 1024x1024, found {width}x{height}"
+                  f"Icon must be 1024x1024. Found {width}x{height}"
               )
 
-          print("XX8 icon verified: 1024x1024 PNG")
+          destination = root / "resources" / "icon.png"
+          destination.parent.mkdir(parents=True, exist_ok=True)
+
+          if source != destination:
+              shutil.copy2(source, destination)
+
+          print("XX8 icon successfully prepared.")
           PY
 
-      # 8. Build React website
       - name: Build React App
         run: npm run build
 
-      # 9. Verify website output
       - name: Verify Build Output
         run: test -f dist/index.html
 
-      # 10. Add Android platform
       - name: Add Android Platform
         run: |
           if [ ! -d android ]; then
             npx cap add android
           fi
 
-      # 11. Sync Capacitor
       - name: Sync Capacitor
         run: npx cap sync android
 
-      # 12. Generate Android launcher icons
       - name: Generate Android Icons
         run: npx capacitor-assets generate --android
 
-      # 13. Verify Android project
       - name: Verify Android Project
         run: |
           test -f android/gradlew
-          test -f android/app/build.gradle || test -f android/app/build.gradle.kts
+          test -d android/app/src/main
 
-      # 14. Build APK
       - name: Build XX8 APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      # 15. Verify APK
       - name: Verify APK
         run: |
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
-
-          if [ ! -s "$APK" ]; then
-            echo "::error::APK build failed or APK is empty"
-            exit 1
-          fi
-
+          test -s "$APK"
           ls -lh "$APK"
 
-      # 16. Upload APK
       - name: Upload XX8 Android APK
         uses: actions/upload-artifact@v4
         with:
