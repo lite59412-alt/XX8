@@ -29,6 +29,12 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Verify Capacitor Configuration
+        run: |
+          test -f capacitor.config.json
+          test ! -f capacitor.config.ts
+          node -e "const c=require('./capacitor.config.json'); if(c.appId!=='com.xx8.app'||c.appName!=='XX8'||c.webDir!=='dist') process.exit(1); console.log('XX8 configuration verified')"
+
       - name: Install Dependencies
         run: npm install --no-audit --no-fund
 
@@ -37,6 +43,9 @@ jobs:
 
       - name: Build React App
         run: npm run build
+
+      - name: Verify Build Output
+        run: test -f dist/index.html
 
       - name: Add Android Platform
         run: |
@@ -47,20 +56,24 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Generate App Icons
+      - name: Verify App Icon
         run: |
-          if [ -f resources/icon.png ]; then
-            npx capacitor-assets generate --android
-          else
-            echo "::error::resources/icon.png is missing"
-            exit 1
-          fi
+          test -f resources/icon.png
+          file resources/icon.png
 
-      - name: Build APK
+      - name: Generate Android Icons
+        run: npx capacitor-assets generate --android
+
+      - name: Build Android APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
+
+      - name: Verify APK
+        run: |
+          test -f android/app/build/outputs/apk/debug/app-debug.apk
+          ls -lh android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload XX8 APK
         uses: actions/upload-artifact@v4
