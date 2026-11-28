@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 450" width="400" height="450">
+  <defs>
+    <radialGradient id="sqBg" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#29252d" />
+      <stop offset="60%" stop-color="#17161c" />
+      <stop offset="100%" stop-color="#0b0b0f" />
+    </radialGradient>
+    <linearGradient id="pinkNeon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff2e88" />
+      <stop offset="100%" stop-color="#be185d" />
+    </linearGradient>
+    <radialGradient id="goldMedal" cx="40%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="55%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#a16207" />
+    </radialGradient>
+    <filter id="sqGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#ec4899" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <rect width="400" height="450" fill="url(#sqBg)" />
+
+  <!-- Subtle Embossed ○ △ □ Shapes -->
+  <g stroke="#ffffff" stroke-width="10" fill="none" opacity="0.08">
+    <circle cx="64" cy="84" r="32" />
+    <polygon points="336,52 368,112 304,112" />
+    <rect x="304" y="294" width="54" height="54" />
+  </g>
+
+  <!-- 3 Concentric Matte Charcoal Rings -->
+  <g transform="translate(200, 198)">
+    <circle r="154" fill="#1c1f24" stroke="#333842" stroke-width="3" />
+    <!-- Outer Ring -->
+    <circle r="134" fill="none" stroke="#13161a" stroke-width="26" />
+    <path d="M 0,-134 A 134,134 0 0,1 124,-51" fill="none" stroke="url(#pinkNeon)" stroke-width="20" stroke-linecap="round" filter="url(#sqGlow)" />
+    <!-- Middle Ring -->
+    <circle r="102" fill="none" stroke="#14171c" stroke-width="24" />
+    <path d="M 0,-102 A 102,102 0 0,1 96,35" fill="none" stroke="#f43f5e" stroke-width="18" stroke-linecap="round" opacity="0.85" />
+    <!-- Inner Ring -->
+    <circle r="72" fill="none" stroke="#161a20" stroke-width="22" />
+    <path d="M 0,-72 A 72,72 0 0,1 58,42" fill="none" stroke="#22d3ee" stroke-width="16" stroke-linecap="round" opacity="0.9" />
+
+    <!-- Ring Labels -->
+    <g font-family="system-ui, sans-serif" font-weight="900" font-size="13" fill="#9ca3af" text-anchor="middle">
+      <text x="-74" y="-110" transform="rotate(-32 -74 -110)">BONUS</text>
+      <text x="80" y="-108" transform="rotate(35 80 -108)" fill="#ffffff">3.9X</text>
+      <text x="-124" y="26" transform="rotate(-82 -124 26)">200X</text>
+      <text x="116" y="64" transform="rotate(116 116 64)">28X</text>
+      <text x="0" y="138" fill="#cbd5e1">85X</text>
+    </g>
+
+    <!-- Top 12 o'clock Pink Geometric Badges □ △ ○ -->
+    <g transform="translate(0, -134)">
+      <circle r="14" fill="#18181b" stroke="#ec4899" stroke-width="3" />
+      <rect x="-6" y="-6" width="12" height="12" fill="none" stroke="#ffffff" stroke-width="2.2" />
+    </g>
+    <g transform="translate(0, -102)">
+      <circle r="14" fill="#18181b" stroke="#ec4899" stroke-width="3" />
+      <polygon points="0,-7 7,6 -7,6" fill="none" stroke="#ffffff" stroke-width="2.2" />
+    </g>
+    <g transform="translate(0, -72)">
+      <circle r="14" fill="#18181b" stroke="#ec4899" stroke-width="3" />
+      <circle r="6" fill="none" stroke="#ffffff" stroke-width="2.2" />
+    </g>
+
+    <!-- Center Golden Medallion with Red-Hooded Square Guard -->
+    <circle r="54" fill="#0c0d10" stroke="#3f3f46" stroke-width="3" />
+    <circle r="46" fill="url(#goldMedal)" stroke="#fde047" stroke-width="3.5" />
+    <!-- Guard Red Hood & Shoulders -->
+    <path d="M-28,36 C-26,12 -14,6 0,6 C14,6 26,12 28,36 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5" />
+    <path d="M-24,6 C-26,-24 -14,-34 0,-34 C14,-34 26,-24 24,6 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5" />
+    <!-- Black Mask -->
+    <ellipse cx="0" cy="-10" rx="16" ry="18" fill="#18181b" stroke="#09090b" stroke-width="2" />
+    <!-- White Square Mask Emblem -->
+    <rect x="-8" y="-18" width="16" height="16" fill="none" stroke="#ffffff" stroke-width="3" />
+    <!-- Little Open Black Book in Hand -->
+    <path d="M2,18 L18,14 L24,26 L8,30 Z" fill="#111827" stroke="#f8fafc" stroke-width="1.5" />
+  </g>
+
+  <!-- Bottom Title Banner -->
+  <rect x="0" y="352" width="400" height="98" fill="#09090d" opacity="0.94" />
+  <rect x="0" y="352" width="400" height="3" fill="#ec4899" />
+  <text x="200" y="396" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="34" letter-spacing="1.5" fill="#ffffff" stroke="#ec4899" stroke-width="4" paint-order="stroke">SQUID$$$GAME</text>
+  <text x="200" y="424" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" letter-spacing="4" fill="#f472b6">3-RING GAMEBLER</text>
+</svg>

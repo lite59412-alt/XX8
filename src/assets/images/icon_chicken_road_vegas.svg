@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" fill="none">
+  <defs>
+    <linearGradient id="vegasBg" x1="0" y1="0" x2="0" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="0.5" stop-color="#312e81"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fef08a"/>
+      <stop offset="0.5" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="270" rx="24" fill="url(#vegasBg)"/>
+  <!-- Spotlight beam -->
+  <polygon points="62,0 130,0 154,230 38,230" fill="#7dd3fc" opacity="0.16"/>
+  <!-- VIP Red Carpet Strip -->
+  <rect x="0" y="138" width="240" height="66" fill="#be123c"/>
+  <rect x="0" y="136" width="240" height="5" fill="#facc15"/>
+  <rect x="0" y="201" width="240" height="5" fill="#facc15"/>
+  <!-- White Stretch Limo top right -->
+  <g transform="translate(184,54)">
+    <rect x="-24" y="-50" width="48" height="92" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>
+    <rect x="-18" y="8" width="36" height="16" rx="4" fill="#1e293b"/>
+    <rect x="-18" y="34" width="36" height="6" rx="2" fill="#94a3b8"/>
+  </g>
+  <!-- Golden Hollywood Star Multiplier -->
+  <g transform="translate(174,170)">
+    <path d="M0-40L11-14L39-12L18 7L24 35L0 20L-24 35L-18 7L-39-12L-11-14Z" fill="url(#goldStar)" stroke="#fef08a" stroke-width="3" stroke-linejoin="round"/>
+    <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="900" font-size="16" stroke="#9a3412" stroke-width="0.8">1.03x</text>
+  </g>
+  <!-- Elvis Presley Chicken -->
+  <g transform="translate(82,165)">
+    <ellipse cx="0" cy="30" rx="34" ry="12" fill="#f43f5e" opacity="0.35"/>
+    <!-- White jumpsuit -->
+    <path d="M-28 4C-31-14-18-28 0-28C18-28 31-14 28 4C26 22 14 28 0 28C-14 28-26 22-28 4Z" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+    <!-- Elvis black pompadour hair -->
+    <path d="M-24-16C-28-40 0-48 22-36C28-26 24-16 14-18C2-22-12-16-24-16Z" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <!-- Golden Aviator Shades -->
+    <rect x="-22" y="-14" width="21" height="15" rx="5" fill="#f472b6" stroke="#facc15" stroke-width="3"/>
+    <rect x="3" y="-14" width="21" height="15" rx="5" fill="#fb923c" stroke="#facc15" stroke-width="3"/>
+    <line x1="-1" y1="-8" x2="3" y2="-8" stroke="#facc15" stroke-width="3"/>
+    <path d="M2 0L18 6L2 11Z" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+    <!-- Gold eagle belt -->
+    <rect x="-20" y="16" width="40" height="6" rx="2" fill="#facc15"/>
+  </g>
+  <!-- Neon Pink Vegas Sign -->
+  <text x="20" y="42" fill="#f472b6" font-family="system-ui,sans-serif" font-weight="900" font-size="22" stroke="#fef08a" stroke-width="0.9">VEGAS</text>
+</svg>

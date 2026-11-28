@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 450" width="400" height="450">
+  <defs>
+    <linearGradient id="xmasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172c46" />
+      <stop offset="55%" stop-color="#284c70" />
+      <stop offset="100%" stop-color="#0f1e33" />
+    </linearGradient>
+    <radialGradient id="krampusMedal" cx="40%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#7e22ce" />
+      <stop offset="65%" stop-color="#581c87" />
+      <stop offset="100%" stop-color="#2e1065" />
+    </radialGradient>
+    <filter id="xmasGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#38bdf8" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <rect width="400" height="450" fill="url(#xmasBg)" />
+
+  <!-- Snowy Evergreen Pine Trees Silhouettes -->
+  <g fill="#0f293a" opacity="0.75">
+    <polygon points="40,120 -10,330 90,330" />
+    <polygon points="362,100 304,335 420,335" />
+  </g>
+  <!-- Snowflakes -->
+  <g fill="#ffffff" opacity="0.8">
+    <circle cx="54" cy="48" r="3" />
+    <circle cx="140" cy="34" r="2.5" />
+    <circle cx="290" cy="42" r="3.5" />
+    <circle cx="355" cy="94" r="3" />
+    <circle cx="36" cy="240" r="2.5" />
+    <circle cx="368" cy="252" r="3" />
+  </g>
+
+  <!-- 3 Concentric Frosted Slate-Blue Rings -->
+  <g transform="translate(200, 198)">
+    <circle r="154" fill="#1b3248" stroke="#476b8a" stroke-width="3" />
+    <!-- Outer Gingerbread Ring -->
+    <circle r="134" fill="none" stroke="#132536" stroke-width="26" />
+    <path d="M 0,-134 A 134,134 0 0,1 124,-51" fill="none" stroke="#f59e0b" stroke-width="20" stroke-linecap="round" filter="url(#xmasGlow)" />
+    <!-- Middle Xmas Tree Ring -->
+    <circle r="102" fill="none" stroke="#152a3d" stroke-width="24" />
+    <path d="M 0,-102 A 102,102 0 0,1 96,35" fill="none" stroke="#22c55e" stroke-width="18" stroke-linecap="round" />
+    <!-- Inner Snowman Ring -->
+    <circle r="72" fill="none" stroke="#173046" stroke-width="22" />
+    <path d="M 0,-72 A 72,72 0 0,1 58,42" fill="none" stroke="#38bdf8" stroke-width="16" stroke-linecap="round" />
+
+    <!-- Ring Multiplier Labels -->
+    <g font-family="system-ui, sans-serif" font-weight="900" font-size="13" fill="#7dd3fc" text-anchor="middle">
+      <text x="-74" y="-110" transform="rotate(-32 -74 -110)">BONUS</text>
+      <text x="80" y="-108" transform="rotate(35 80 -108)" fill="#ffffff">3.9X</text>
+      <text x="-124" y="26" transform="rotate(-82 -124 26)">200X</text>
+      <text x="116" y="64" transform="rotate(116 116 64)">28X</text>
+      <text x="0" y="138">85X</text>
+    </g>
+
+    <!-- 12 O'Clock Festive Emblems: Gingerbread, Tree, Snowman -->
+    <g transform="translate(0, -134)">
+      <circle r="14" fill="#451a03" stroke="#fbbf24" stroke-width="2.5" />
+      <circle cx="0" cy="-4" r="4" fill="#d97706" />
+      <rect x="-5" y="0" width="10" height="8" rx="3" fill="#d97706" />
+    </g>
+    <g transform="translate(0, -102)">
+      <circle r="14" fill="#052e16" stroke="#4ade80" stroke-width="2.5" />
+      <polygon points="0,-8 8,7 -8,7" fill="#22c55e" />
+      <circle cx="0" cy="-8" r="2.2" fill="#fde047" />
+    </g>
+    <g transform="translate(0, -72)">
+      <circle r="14" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="2.5" />
+      <circle cx="0" cy="2" r="6" fill="#ffffff" />
+      <path d="M-5,-3 Q0,-10 5,-3 Z" fill="#ef4444" />
+    </g>
+
+    <!-- Center Purple Krampus Monster Medallion (Exact Screenshot 6 hero!) -->
+    <circle r="54" fill="#0b1724" stroke="#3b6182" stroke-width="3" />
+    <circle r="46" fill="url(#krampusMedal)" stroke="#a855f7" stroke-width="3.5" />
+    <!-- Horns -->
+    <path d="M-24,-16 C-34,-30 -24,-40 -12,-32 Z" fill="#a16207" stroke="#451a03" stroke-width="2" />
+    <path d="M24,-16 C34,-30 24,-40 12,-32 Z" fill="#a16207" stroke="#451a03" stroke-width="2" />
+    <!-- Purple Face -->
+    <circle cx="0" cy="-2" r="24" fill="#9333ea" stroke="#4c1d95" stroke-width="2.5" />
+    <!-- Glowing Yellow Eyes -->
+    <ellipse cx="-9" cy="-8" rx="6" ry="4.5" fill="#fde047" />
+    <circle cx="-9" cy="-8" r="2.2" fill="#0f172a" />
+    <ellipse cx="9" cy="-8" rx="6" ry="4.5" fill="#fde047" />
+    <circle cx="9" cy="-8" r="2.2" fill="#0f172a" />
+    <!-- Grinning Mouth + Fangs + Red Tongue -->
+    <path d="M-14,6 Q0,18 14,6 Z" fill="#1e1b4b" />
+    <polygon points="-10,7 -6,13 -3,7" fill="#ffffff" />
+    <polygon points="10,7 6,13 3,7" fill="#ffffff" />
+    <path d="M-5,10 Q0,28 5,10 Z" fill="#f43f5e" stroke="#9f1239" stroke-width="1.5" />
+  </g>
+
+  <!-- Bottom Banner -->
+  <rect x="0" y="352" width="400" height="98" fill="#0a1628" opacity="0.94" />
+  <rect x="0" y="352" width="400" height="3" fill="#38bdf8" />
+  <text x="200" y="396" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="36" letter-spacing="2" fill="#ffffff" stroke="#0284c7" stroke-width="4" paint-order="stroke">TWIST X-MAS</text>
+  <text x="200" y="424" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" letter-spacing="4" fill="#7dd3fc">WINTER 3-RING WHEEL</text>
+</svg>

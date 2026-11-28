@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" fill="none">
+  <defs>
+    <linearGradient id="cobble" x1="0" y1="0" x2="0" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7c6855"/>
+      <stop offset="1" stop-color="#524336"/>
+    </linearGradient>
+    <radialGradient id="coin" cx="45%" cy="40%" r="55%">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.6" stop-color="#b4833e"/>
+      <stop offset="1" stop-color="#6b4c22"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="270" rx="24" fill="url(#cobble)"/>
+  <!-- Brick sidewalk left -->
+  <rect x="0" y="0" width="52" height="270" fill="#a88b6b"/>
+  <!-- Red British Phone Booth -->
+  <rect x="4" y="88" width="38" height="90" rx="6" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+  <rect x="10" y="102" width="26" height="44" rx="2" fill="#7f1d1d"/>
+  <!-- Dashed road line -->
+  <line x1="138" y1="12" x2="138" y2="245" stroke="#f5e6d3" stroke-width="5" stroke-dasharray="16 14" opacity="0.7"/>
+  <!-- Vintage Red Car -->
+  <g transform="translate(186,62)">
+    <rect x="-26" y="-44" width="52" height="86" rx="18" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+    <rect x="-18" y="-12" width="36" height="26" rx="6" fill="#ef4444"/>
+    <rect x="-18" y="16" width="36" height="12" rx="3" fill="#7dd3fc"/>
+    <circle cx="-16" cy="36" r="5" fill="#fef08a"/>
+    <circle cx="16" cy="36" r="5" fill="#fef08a"/>
+  </g>
+  <!-- Gold Coin Manhole -->
+  <g transform="translate(182,172)">
+    <circle cx="0" cy="0" r="40" fill="url(#coin)" stroke="#fef08a" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="32" fill="none" stroke="#451a03" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="0" y="6" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-weight="900" font-size="18">1.03x</text>
+  </g>
+  <!-- Gentleman Top-Hat Chicken -->
+  <g transform="translate(92,158)">
+    <path d="M-26 6C-29-12-16-26 0-26C18-26 28-12 26 6C24 22 12 28 0 28C-14 28-24 22-26 6Z" fill="#f8fafc" stroke="#78716c" stroke-width="2.6"/>
+    <!-- Red Victorian waistcoat -->
+    <path d="M-24 8H24C22 24 12 28 0 28C-12 28-22 24-24 8Z" fill="#b91c1c" stroke="#450a0a" stroke-width="2"/>
+    <!-- Black Top Hat -->
+    <rect x="-24" y="-30" width="48" height="7" rx="3.5" fill="#18181b"/>
+    <rect x="-16" y="-54" width="32" height="26" rx="4" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+    <rect x="-16" y="-36" width="32" height="6" fill="#dc2626"/>
+    <!-- Golden monocle eyes -->
+    <circle cx="-7" cy="-8" r="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+    <circle cx="-5" cy="-8" r="3.4" fill="#0f172a"/>
+    <circle cx="13" cy="-9" r="9.5" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+    <circle cx="15" cy="-9" r="3.2" fill="#0f172a"/>
+    <path d="M4-4L20 2L5 7Z" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+    <!-- Walking cane -->
+    <path d="M24 24L32-6C34-12 42-10 40-4" stroke="#92400e" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="38" cy="-8" r="4" fill="#facc15"/>
+  </g>
+</svg>

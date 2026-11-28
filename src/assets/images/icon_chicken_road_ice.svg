@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 450" width="400" height="450">
+  <defs>
+    <linearGradient id="iceSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b96cc" />
+      <stop offset="65%" stop-color="#93b8e3" />
+      <stop offset="100%" stop-color="#3b69b8" />
+    </linearGradient>
+    <linearGradient id="goldBauble" x1="0.2" y1="0.1" x2="0.8" y2="0.9">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <linearGradient id="cyanBauble" x1="0.2" y1="0.1" x2="0.8" y2="0.9">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="55%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="iceTitle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#bae6fd" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <filter id="iceShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#082f49" flood-opacity="0.55" />
+    </filter>
+  </defs>
+
+  <!-- Frosty Arctic Sky -->
+  <rect width="400" height="450" fill="url(#iceSky)" />
+
+  <!-- Arctic Water Band -->
+  <rect x="0" y="270" width="400" height="100" fill="#2b57a8" />
+  <rect x="0" y="270" width="400" height="8" fill="#bae6fd" opacity="0.7" />
+  <ellipse cx="100" cy="330" rx="34" ry="8" fill="none" stroke="#93c5fd" stroke-width="2.5" opacity="0.55" />
+  <ellipse cx="300" cy="322" rx="44" ry="10" fill="none" stroke="#93c5fd" stroke-width="2.5" opacity="0.55" />
+
+  <!-- Dashed frost lane dividers -->
+  <g fill="#e0f2fe" opacity="0.75">
+    <rect x="196" y="18" width="8" height="28" rx="3" />
+    <rect x="196" y="66" width="8" height="28" rx="3" />
+    <rect x="196" y="114" width="8" height="28" rx="3" />
+    <rect x="196" y="162" width="8" height="28" rx="3" />
+    <rect x="196" y="210" width="8" height="28" rx="3" />
+    <rect x="196" y="258" width="8" height="28" rx="3" />
+  </g>
+
+  <!-- Cozy Blue-Brick Igloo peeking on left -->
+  <g transform="translate(55, 220)" opacity="0.9">
+    <path d="M-80,60 A82,78 0 0,1 82,60 Z" fill="#3b6cb7" stroke="#1e3a8a" stroke-width="3" />
+    <path d="M-76,12 C-50,-28 45,-28 74,10 C60,26 42,16 26,24 C10,12 -10,28 -30,18 C-48,26 -64,22 -76,12 Z" fill="#f0f9ff" />
+    <path d="M-24,60 A26,34 0 0,1 28,60 Z" fill="#0f2557" stroke="#7dd3fc" stroke-width="5" />
+  </g>
+
+  <!-- Golden $ Bauble (Left) -->
+  <g transform="translate(100, 108)" filter="url(#iceShadow)">
+    <rect x="-12" y="-58" width="24" height="14" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2.5" />
+    <circle cx="0" cy="-64" r="8" fill="none" stroke="#d97706" stroke-width="4" />
+    <circle r="46" fill="url(#goldBauble)" stroke="#92400e" stroke-width="4" />
+    <ellipse cx="-16" cy="-18" rx="12" ry="7" transform="rotate(-35 -16 -18)" fill="#ffffff" opacity="0.5" />
+    <text x="0" y="16" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="48" fill="#fef9c3" stroke="#92400e" stroke-width="3" paint-order="stroke">$</text>
+  </g>
+
+  <!-- Cyan 1.03x Ice Bauble (Right) -->
+  <g transform="translate(300, 108)" filter="url(#iceShadow)">
+    <rect x="-12" y="-58" width="24" height="14" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="2.5" />
+    <circle cx="0" cy="-64" r="8" fill="none" stroke="#64748b" stroke-width="4" />
+    <circle r="46" fill="url(#cyanBauble)" stroke="#0c4a6e" stroke-width="4" />
+    <ellipse cx="-16" cy="-18" rx="12" ry="7" transform="rotate(-35 -16 -18)" fill="#ffffff" opacity="0.45" />
+    <text x="0" y="9" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="24" fill="#ffffff" stroke="#0c4a6e" stroke-width="3" paint-order="stroke">1.03x</text>
+  </g>
+
+  <!-- Floating Ice Pad Platform -->
+  <g transform="translate(222, 306)" filter="url(#iceShadow)">
+    <ellipse cx="0" cy="14" rx="58" ry="18" fill="#0284c7" stroke="#0369a1" stroke-width="3" />
+    <ellipse cx="0" cy="4" rx="58" ry="18" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="3.5" />
+    <ellipse cx="0" cy="4" rx="42" ry="11" fill="#bae6fd" opacity="0.7" />
+  </g>
+
+  <!-- Santa-Hat & Snowflake-Scarf Winter Chicken -->
+  <g transform="translate(222, 242)" filter="url(#iceShadow)">
+    <!-- Feet -->
+    <path d="M-20 48 L-26 60 L-8 56 Z" fill="#f59e0b" stroke="#92400e" stroke-width="2.5" />
+    <path d="M20 48 L26 60 L8 56 Z" fill="#f59e0b" stroke="#92400e" stroke-width="2.5" />
+    <!-- Fluffy Body -->
+    <path d="M-44,12 C-48,-18 -26,-44 0,-44 C26,-44 46,-20 44,10 C42,36 26,48 0,48 C-26,48 -40,36 -44,12 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="4" />
+    <!-- Red Santa Hat -->
+    <path d="M-32,-34 C-22,-72 22,-72 34,-34 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3" />
+    <rect x="-36" y="-42" width="72" height="14" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5" />
+    <circle cx="-38" cy="-24" r="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5" />
+    <!-- Googly Eyes -->
+    <circle cx="-10" cy="-10" r="16" fill="#fef08a" stroke="#ca8a04" stroke-width="3" />
+    <circle cx="-7" cy="-10" r="5.5" fill="#0f172a" />
+    <circle cx="22" cy="-12" r="14" fill="#fef08a" stroke="#ca8a04" stroke-width="3" />
+    <circle cx="24" cy="-12" r="5" fill="#0f172a" />
+    <!-- Beak -->
+    <polygon points="8,-4 34,4 10,12" fill="#fbbf24" stroke="#b45309" stroke-width="3" stroke-linejoin="round" />
+    <!-- Red Snowflake Scarf -->
+    <path d="M-36,20 Q0,34 36,20 L34,34 Q0,48 -34,34 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3" />
+    <rect x="4" y="28" width="22" height="30" rx="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="3" />
+    <text x="15" y="48" text-anchor="middle" font-size="14" fill="#ffffff">❄</text>
+  </g>
+
+  <!-- Snowflakes -->
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="42" cy="48" r="4" />
+    <circle cx="176" cy="54" r="3" />
+    <circle cx="356" cy="46" r="5" />
+    <circle cx="368" cy="188" r="4" />
+    <circle cx="62" cy="178" r="3.5" />
+    <circle cx="152" cy="196" r="3" />
+  </g>
+
+  <!-- Bottom Banner -->
+  <rect x="0" y="348" width="400" height="102" fill="#081b3a" opacity="0.92" />
+  <rect x="0" y="348" width="400" height="3" fill="#38bdf8" />
+  <g transform="translate(200, 398)" filter="url(#iceShadow)">
+    <text x="0" y="0" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="33" fill="url(#iceTitle)" stroke="#0c4a6e" stroke-width="5" paint-order="stroke">CHICKEN ROAD</text>
+    <rect x="-52" y="10" width="104" height="28" rx="14" fill="#0284c7" stroke="#bae6fd" stroke-width="2.5" />
+    <text x="0" y="29" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="17" letter-spacing="3" fill="#ffffff">❄ ICE ❄</text>
+  </g>
+</svg>

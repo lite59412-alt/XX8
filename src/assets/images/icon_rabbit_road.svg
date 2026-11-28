@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" fill="none">
+  <defs>
+    <linearGradient id="garden" x1="0" y1="0" x2="0" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c27a0e"/>
+      <stop offset="1" stop-color="#925406"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7c3e16"/>
+      <stop offset="1" stop-color="#57290c"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="270" rx="24" fill="url(#garden)"/>
+  <!-- Vertical Soil Beds -->
+  <rect x="14" y="22" width="96" height="228" rx="22" fill="url(#soil)"/>
+  <rect x="128" y="22" width="98" height="228" rx="22" fill="url(#soil)"/>
+  <!-- Golden Carrot Coin on left bed -->
+  <g transform="translate(62,132)">
+    <circle cx="0" cy="0" r="36" fill="#facc15" stroke="#fef08a" stroke-width="4"/>
+    <circle cx="0" cy="0" r="28" fill="#eab308"/>
+    <path d="M-8 14L12-8C15-11 10-16 6-12L-14 8C-17 11-11 17-8 14Z" fill="#fef08a"/>
+  </g>
+  <!-- White Plump Cartoon Rabbit holding Carrot -->
+  <g transform="translate(174,126)">
+    <!-- Long Ears -->
+    <ellipse cx="-12" cy="-42" rx="9" ry="24" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5" transform="rotate(-14 -12 -42)"/>
+    <ellipse cx="-12" cy="-42" rx="4.5" ry="15" fill="#fda4af" transform="rotate(-14 -12 -42)"/>
+    <ellipse cx="14" cy="-40" rx="9" ry="24" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5" transform="rotate(18 14 -40)"/>
+    <ellipse cx="14" cy="-40" rx="4.5" ry="15" fill="#fda4af" transform="rotate(18 14 -40)"/>
+    <!-- Chubby Body -->
+    <path d="M-28 24C-30-6-20-26 0-26C20-26 30-6 28 24C26 36 16 40 0 40C-16 40-26 36-28 24Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5"/>
+    <!-- Pink belly -->
+    <path d="M-15 24C-14 6-6 0 0 0C6 0 14 6 15 24Z" fill="#fda4af"/>
+    <!-- Eyes & Whisker Nose -->
+    <circle cx="-9" cy="-10" r="4" fill="#0f172a"/>
+    <circle cx="9" cy="-10" r="4" fill="#0f172a"/>
+    <ellipse cx="0" cy="-3" rx="5" ry="3.5" fill="#fb7185"/>
+    <rect x="-3" y="1" width="6" height="5" rx="1" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+    <!-- Orange Carrot in paw -->
+    <path d="M-36-2L-24-2L-30 22Z" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+    <path d="M-30-2L-35-12M-30-2L-30-14M-30-2L-25-12" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Wooden Multiplier Signpost -->
+  <rect x="20" y="190" width="84" height="32" rx="6" fill="#b45309" stroke="#451a03" stroke-width="3"/>
+  <text x="62" y="212" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="900" font-size="18">1.48x</text>
+  <rect x="134" y="190" width="84" height="32" rx="6" fill="#b45309" stroke="#451a03" stroke-width="3"/>
+  <text x="176" y="212" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="900" font-size="18">3.70x</text>
+</svg>

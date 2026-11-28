@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" fill="none">
+  <defs>
+    <linearGradient id="asph" x1="0" y1="0" x2="0" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5a5c5b"/>
+      <stop offset="1" stop-color="#3f4140"/>
+    </linearGradient>
+    <linearGradient id="cab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#84cc16"/>
+      <stop offset="1" stop-color="#4d7c0f"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="270" rx="24" fill="url(#asph)"/>
+  <line x1="120" y1="12" x2="120" y2="245" stroke="#e5e7eb" stroke-width="5" stroke-dasharray="16 14" opacity="0.8"/>
+  <!-- Overhead Traffic Light -->
+  <g transform="translate(186,26)">
+    <rect x="-15" y="0" width="30" height="72" rx="12" fill="#475569" stroke="#1e293b" stroke-width="3"/>
+    <circle cx="0" cy="17" r="8" fill="#ef4444"/>
+    <circle cx="0" cy="36" r="8" fill="#facc15"/>
+    <circle cx="0" cy="55" r="8" fill="#22c55e"/>
+  </g>
+  <!-- Green Cab Cargo Truck -->
+  <g transform="translate(162,148)">
+    <rect x="-32" y="-58" width="64" height="72" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+    <rect x="-28" y="8" width="56" height="44" rx="10" fill="url(#cab)" stroke="#365314" stroke-width="3"/>
+    <rect x="-22" y="14" width="44" height="16" rx="4" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+    <rect x="-23" y="38" width="12" height="7" rx="2" fill="#fef08a"/>
+    <rect x="11" y="38" width="12" height="7" rx="2" fill="#fef08a"/>
+  </g>
+  <!-- Yellow Striped Barrier -->
+  <g transform="translate(66,76)">
+    <rect x="-38" y="-12" width="76" height="22" rx="5" fill="#facc15" stroke="#334155" stroke-width="3"/>
+    <path d="M-26-11L-14-11L-24 9L-36 9ZM-2-11L10-11L0 9L-12 9ZM22-11L34-11L24 9L12 9Z" fill="#334155"/>
+  </g>
+  <!-- Chicken Hero -->
+  <g transform="translate(66,142)">
+    <path d="M-26 4C-30-15-16-28 0-28C18-28 28-15 26 4C24 20 12 26 0 26C-14 26-24 20-26 4Z" fill="#fff" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M-14-26C-18-39-5-40-1-31C4-41 15-39 11-26Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+    <circle cx="-7" cy="-7" r="10" fill="#fef08a" stroke="#a16207" stroke-width="2"/>
+    <circle cx="-5" cy="-7" r="3.8" fill="#0f172a"/>
+    <circle cx="13" cy="-8" r="9.2" fill="#fef08a" stroke="#a16207" stroke-width="2"/>
+    <circle cx="15" cy="-8" r="3.4" fill="#0f172a"/>
+    <path d="M4-3L21 2L5 7Z" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+  </g>
+  <!-- Blue pointer multiplier badge -->
+  <rect x="26" y="182" width="80" height="30" rx="8" fill="#3b5998" stroke="#93c5fd" stroke-width="2"/>
+  <text x="66" y="202" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="900" font-size="16">1.02x</text>
+</svg>

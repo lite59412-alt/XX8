@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" fill="none">
+  <defs>
+    <linearGradient id="track" x1="0" y1="0" x2="0" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8b8e96"/>
+      <stop offset="1" stop-color="#5d6068"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="270" rx="24" fill="url(#track)"/>
+  <!-- Red/White/Blue Race Curbs -->
+  <rect x="0" y="0" width="16" height="270" fill="#f8fafc"/>
+  <rect x="0" y="0" width="16" height="45" fill="#ef4444"/>
+  <rect x="0" y="90" width="16" height="45" fill="#2563eb"/>
+  <rect x="0" y="180" width="16" height="45" fill="#ef4444"/>
+  <line x1="136" y1="0" x2="136" y2="270" stroke="#ffffff" stroke-width="3" opacity="0.8"/>
+  <!-- Overhead F1 Start Lights -->
+  <rect x="34" y="18" width="108" height="32" rx="6" fill="#1e293b" stroke="#475569" stroke-width="2.5"/>
+  <circle cx="56" cy="34" r="9" fill="#ef4444"/>
+  <circle cx="88" cy="34" r="9" fill="#ef4444"/>
+  <circle cx="120" cy="34" r="9" fill="#ef4444"/>
+  <!-- Digital LED Pit-Board -->
+  <rect x="34" y="64" width="90" height="34" rx="6" fill="#0b1320" stroke="#cbd5e1" stroke-width="2.5"/>
+  <text x="79" y="87" text-anchor="middle" fill="#a3e635" font-family="monospace" font-weight="900" font-size="20">1.06X</text>
+  <!-- Top-Down Red Formula 1 Car -->
+  <g transform="translate(186,104)">
+    <rect x="-30" y="-50" width="60" height="14" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+    <rect x="-32" y="-34" width="12" height="24" rx="4" fill="#1e293b"/>
+    <rect x="20" y="-34" width="12" height="24" rx="4" fill="#1e293b"/>
+    <path d="M-16-40H16L22 24L8 56H-8L-22 24Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+    <rect x="-28" y="38" width="56" height="12" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+    <circle cx="0" cy="-2" r="13" fill="#2563eb" stroke="#0f172a" stroke-width="2"/>
+    <path d="M-10 2Q0 10 10 2" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Stacked Racing Tires behind Chicken -->
+  <ellipse cx="58" cy="138" rx="18" ry="12" fill="#b91c1c" stroke="#450a0a" stroke-width="2.5"/>
+  <ellipse cx="96" cy="138" rx="18" ry="12" fill="#94a3b8" stroke="#334155" stroke-width="2.5"/>
+  <!-- F1 Racer Helmet Chicken -->
+  <g transform="translate(78,176)">
+    <path d="M-24 6C-26-10-14-22 0-22C16-22 26-10 24 6C22 22 12 26 0 26C-14 26-22 22-24 6Z" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+    <!-- Red F1 Helmet -->
+    <circle cx="0" cy="-12" r="24" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+    <path d="M-18-12C-10-24 10-24 18-12L16-2C8 4-8 4-16-2Z" fill="#fef08a" stroke="#1d4ed8" stroke-width="3"/>
+    <circle cx="-6" cy="-8" r="3" fill="#0f172a"/>
+    <circle cx="10" cy="-8" r="3" fill="#0f172a"/>
+    <path d="M0-5L13 0L1 4Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.6"/>
+  </g>
+</svg>
