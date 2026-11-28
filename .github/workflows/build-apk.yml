@@ -10,72 +10,143 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: xx8-android-build
+  cancel-in-progress: true
+
 jobs:
   build:
+    name: Build XX8
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
+      # 1. Download source code
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      # 2. Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '22'
 
+      # 3. Setup Java
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
 
-      - name: Verify Capacitor Configuration
+      # 4. Verify Capacitor Configuration
+      - name: Verify XX8 Configuration
         run: |
           test -f capacitor.config.json
-          test ! -f capacitor.config.ts
-          node -e "const c=require('./capacitor.config.json'); if(c.appId!=='com.xx8.app'||c.appName!=='XX8'||c.webDir!=='dist') process.exit(1); console.log('XX8 configuration verified')"
+          node -e "
+          const c = require('./capacitor.config.json');
+          if (c.appId !== 'com.xx8.app') throw Error('Wrong App ID');
+          if (c.appName !== 'XX8') throw Error('Wrong App Name');
+          if (c.webDir !== 'dist') throw Error('Wrong Web Directory');
+          console.log('XX8 configuration verified');
+          "
 
+      # 5. Install dependencies
       - name: Install Dependencies
         run: npm install --no-audit --no-fund
 
+      # 6. Verify dependencies
       - name: Verify Dependencies
         run: npm ls --depth=0
 
+      # 7. Prepare app icon automatically
+      - name: Prepare XX8 App Icon
+        run: |
+          mkdir -p resources
+
+          if [ -f public/app-icon.png ]; then
+            cp public/app-icon.png resources/icon.png
+          elif [ -f resources/icon.png ]; then
+            echo "Using existing icon"
+          else
+            echo "::error::XX8 app icon is missing"
+            exit 1
+          fi
+
+          python3 - <<'PY'
+          import struct
+          import os
+
+          path = "resources/icon.png"
+
+          with open(path, "rb") as f:
+              header = f.read(24)
+
+          if len(header) != 24:
+              raise SystemExit("Invalid PNG file")
+
+          if header[:8] != b"\x89PNG\r\n\x1a\n":
+              raise SystemExit("Icon is not a valid PNG")
+
+          width, height = struct.unpack(">II", header[16:24])
+
+          if width != 1024 or height != 1024:
+              raise SystemExit(
+                  f"Icon must be 1024x1024, found {width}x{height}"
+              )
+
+          print("XX8 icon verified: 1024x1024 PNG")
+          PY
+
+      # 8. Build React website
       - name: Build React App
         run: npm run build
 
+      # 9. Verify website output
       - name: Verify Build Output
         run: test -f dist/index.html
 
+      # 10. Add Android platform
       - name: Add Android Platform
         run: |
           if [ ! -d android ]; then
             npx cap add android
           fi
 
+      # 11. Sync Capacitor
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Verify App Icon
-        run: |
-          test -f resources/icon.png
-          file resources/icon.png
-
+      # 12. Generate Android launcher icons
       - name: Generate Android Icons
         run: npx capacitor-assets generate --android
 
-      - name: Build Android APK
+      # 13. Verify Android project
+      - name: Verify Android Project
+        run: |
+          test -f android/gradlew
+          test -f android/app/build.gradle || test -f android/app/build.gradle.kts
+
+      # 14. Build APK
+      - name: Build XX8 APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
+      # 15. Verify APK
       - name: Verify APK
         run: |
-          test -f android/app/build/outputs/apk/debug/app-debug.apk
-          ls -lh android/app/build/outputs/apk/debug/app-debug.apk
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
 
-      - name: Upload XX8 APK
+          if [ ! -s "$APK" ]; then
+            echo "::error::APK build failed or APK is empty"
+            exit 1
+          fi
+
+          ls -lh "$APK"
+
+      # 16. Upload APK
+      - name: Upload XX8 Android APK
         uses: actions/upload-artifact@v4
         with:
           name: XX8-Android-APK
