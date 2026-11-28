@@ -1,0 +1,10 @@
+
+{
+  "appId": "com.xx8.app",
+  "appName": "XX8",
+  "webDir": "dist",
+  "backgroundColor": "#071126",
+  "android": {
+    "allowMixedContent": false
+  }
+}
