@@ -1,5 +1,5 @@
 
-name: XX8
+name: Build XX8 Android APK
 
 on:
   workflow_dispatch:
@@ -30,7 +30,10 @@ jobs:
           java-version: '21'
 
       - name: Install Dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
+
+      - name: Verify Dependencies
+        run: npm ls --depth=0
 
       - name: Build React App
         run: npm run build
@@ -49,19 +52,20 @@ jobs:
           if [ -f resources/icon.png ]; then
             npx capacitor-assets generate --android
           else
-            echo "WARNING: resources/icon.png not found"
+            echo "::error::resources/icon.png is missing"
+            exit 1
           fi
 
       - name: Build APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
-      - name: Upload APK
+      - name: Upload XX8 APK
         uses: actions/upload-artifact@v4
         with:
-          name: GameReward-Android-APK
+          name: XX8-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
